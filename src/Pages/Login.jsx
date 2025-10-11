@@ -1,10 +1,11 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
@@ -27,7 +28,7 @@ export default function Login() {
     ) {
       setSuccess("Login successful!");
       localStorage.setItem("user", JSON.stringify(storedUser)); // ✅ store logged-in user
-      setTimeout(() => (window.location.href = "/accountsetting"), 1000); // redirect after login
+      setTimeout(() => navigate("/accountsetting"), 1000); // redirect after login
     } else {
       setError("Invalid email or password.");
     }
