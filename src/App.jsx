@@ -1,8 +1,9 @@
-import { useState } from "react";
-import reactLogo from "./assets/react.svg";
-import viteLogo from "/vite.svg";
 import "./App.css";
-import { Router } from "react-router-dom";
+import { Route, Router, Routes } from "react-router-dom";
+import CreateAccount from "./Pages/CreateAccount";
+import Login from "./Pages/Login";
+import Home from "./Pages/Home";
+import MyProfile from "./Pages/MyProfile";
 
 function App() {
   return (
